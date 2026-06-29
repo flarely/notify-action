@@ -1,0 +1,43 @@
+name: 'Flarely Notify'
+description: 'Send a real-time notification to Slack, Discord, Telegram, or Email when anything important happens in your workflow.'
+author: 'Flarely'
+
+branding:
+  icon: 'bell'
+  color: 'orange'
+
+inputs:
+  api-key:
+    description: 'Flarely API key (sk_live_...)'
+    required: true
+  title:
+    description: 'Short notification title (e.g. "Deployed v1.2.3 to prod")'
+    required: true
+  message:
+    description: 'Optional detail message'
+    required: false
+    default: ''
+  level:
+    description: 'Severity level: info, warn, error, or critical'
+    required: false
+    default: 'info'
+  source:
+    description: 'Event source label'
+    required: false
+    default: 'github-actions'
+  fingerprint:
+    description: 'Custom dedup key — same fingerprint within the dedup window is suppressed'
+    required: false
+    default: ''
+  server:
+    description: 'Flarely server URL. Defaults to Flarely Cloud. Override for self-hosted instances.'
+    required: false
+    default: 'https://app.getflarely.dev'
+
+outputs:
+  event-id:
+    description: 'ID of the created event'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

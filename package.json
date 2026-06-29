@@ -1,0 +1,10 @@
+{
+  "name": "flarely-notify-action",
+  "version": "1.0.0",
+  "description": "GitHub Action to send Flarely notifications from your workflow",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "@actions/core": "^1.10.0"
+  }
+}
